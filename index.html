@@ -199,6 +199,9 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
 .cert .iss{font-size:11px;font-weight:700;color:var(--red2);letter-spacing:.06em}
 .cert div{font-weight:600;font-size:16px;margin:4px 0}
 .cert p{margin:0;color:var(--mute);font-size:14px}
+.cert.link{display:block;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.cert.link:hover{border-color:var(--red2);transform:translateY(-2px)}
+.cert .vc{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--red2)}
 </style>
 <section class="band" id="moments">
   <div class="kick">Key achievements</div>
@@ -422,9 +425,9 @@ $('eduList').innerHTML=edu.map(e=>`<li><span class="dot"></span><div><h3>${esc(e
 const awards=[['Aerospace','Rolls-Royce','2.5+ years on engineering programs via TCS'],['Lead role','Lead Designer','BAJA SAE all-terrain vehicle'],['Lead role','Team Lead','Final-year pesticide sprayer project'],['Academic','CGPA 8.9','Diploma in Mechanical Engineering'],['Academic','CGPA 8.76','Bachelor of Mechanical Engineering'],['New chapter','Germany','M.A. International Management']];
 const laurel='<svg viewBox="0 0 70 40" fill="none" stroke="#d8ab52" stroke-width="2" stroke-linecap="round"><path d="M14 36C4 28 4 12 12 4M56 36c10-8 10-24 2-32"/><path d="M10 30l-6-3M8 22l-6-1M9 14l-5 1M51 30l6-3M53 22l6-1M52 14l5 1"/></svg>';
 $('awRow').innerHTML=awards.map(a=>`<div class="award">${laurel}<small class="k">${esc(a[0]).toUpperCase()}</small><span class="bb">${esc(a[1])}</span><small>${esc(a[2])}</small></div>`).join('');
-const certs=[['COURSERA · IN PROGRESS','Excel Skills for Business Specialization','Data analysis, formulas, pivot tables and dashboards for business reporting'],['2018 – 2020','Master Diploma in Product Design','Siemens NX, CATIA, AutoCAD, Creo and GD&T']];
+const certs=[['COURSERA · IN PROGRESS','Excel Skills for Business Specialization','Data analysis, formulas, pivot tables and dashboards for business reporting'],['CADD CENTRE · 2018 – 2020','Master Diploma in Product Design','Siemens NX, CATIA, AutoCAD, Creo and GD&T','Master_Diploma_in_Product_Design.pdf']];
 $('certN').textContent=certs.length;
-$('certRow').innerHTML=certs.map(c=>`<div class="cert"><span class="iss">${esc(c[0])}</span><div>${esc(c[1])}</div><p>${esc(c[2])}</p></div>`).join('');
+$('certRow').innerHTML=certs.map(c=>{const inner=`<span class="iss">${esc(c[0])}</span><div>${esc(c[1])}</div><p>${esc(c[2])}</p>`;return c[3]?`<a class="cert link" href="${esc(c[3])}" target="_blank" rel="noopener">${inner}<span class="vc">View certificate ↗</span></a>`:`<div class="cert">${inner}</div>`}).join('');
 
 /* ---------- skills ---------- */
 const skills=[
