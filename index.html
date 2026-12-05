@@ -65,7 +65,6 @@ a{color:inherit}button{font:inherit;cursor:pointer}
   <div class="scr s1" id="s1">
     <h1>Kamalesh Ravi</h1>
     <div class="sub1">Professional Portfolio</div>
-    <button class="pbtn" id="p1" aria-label="Continue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
   </div>
   <div class="scr s2 hide" id="s2">
     <h2>Kamalesh Ravi</h2>
@@ -382,7 +381,7 @@ const intro=$('intro'),s1=$('s1'),s2=$('s2');let t1;
 function toS2(){clearTimeout(t1);s1.classList.add('hide');s2.classList.remove('hide');s2.classList.remove('in');void s2.offsetWidth;s2.classList.add('in');$('p2').focus({preventScroll:true})}
 function endIntro(){clearTimeout(t1);intro.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>{intro.style.display='none'},700)}
 function startIntro(){for(const el of s1.querySelectorAll('h1,.sub1')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}intro.style.display='';intro.classList.remove('out');s1.classList.remove('hide');s2.classList.add('hide');document.body.classList.add('lock');window.scrollTo(0,0);t1=setTimeout(toS2,3200)}
-$('p1').addEventListener('click',toS2);
+s1.addEventListener('click',toS2);
 $('p2').addEventListener('click',endIntro);
 $('skip').addEventListener('click',endIntro);
 $('replay').addEventListener('click',startIntro);
