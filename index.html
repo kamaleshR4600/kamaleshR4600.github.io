@@ -229,7 +229,8 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
 .feat h3{font-size:clamp(40px,5vw,64px);margin:4px 0 10px}
 .feat p{color:#d6d6dc;max-width:52ch}
 .feat svg{width:100%;max-height:300px}
-.top{display:flex;align-items:flex-end;width:clamp(250px,27vw,330px);height:170px;border:0;background:none;padding:0;color:#fff;text-align:left}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 22px;padding:6px 2px 8px}
+.top{display:flex;align-items:flex-end;width:100%;height:170px;border:0;background:none;padding:0;color:#fff;text-align:left}
 .top .n{font-family:"Bebas Neue";font-size:170px;line-height:.8;color:var(--bg);-webkit-text-stroke:3px #5a5a66;margin-right:-22px}
 .top .p{position:relative;z-index:1;flex:1;height:100%;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 10px 30px #0009;transition:transform .2s}
 .top:hover .p,.top:focus-visible .p{transform:translateY(-4px)}
@@ -256,7 +257,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
     </svg>
   </div>
   <h2 class="bb" style="font-size:28px;margin:30px 0 10px">Top 3 Projects</h2>
-  <div class="row" id="topRow"></div>
+  <div class="tops" id="topRow"></div>
 </section>
 
 <style>
