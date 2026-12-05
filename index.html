@@ -127,8 +127,8 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
 .fl.r{background:#3a0a10d9;border-color:#ff4d5a55}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .f1{left:0;top:30%}.f2{right:0;top:16%;animation-delay:-2s}.f3{right:2%;top:62%;animation-delay:-4s}.f4{left:4%;top:66%;animation-delay:-1s}
-.hp{--p:0}
-.hp img{translate:0 calc(var(--p)*70px);scale:calc(1 + var(--p)*.08);will-change:translate,scale}
+.hp{--p:0;perspective:1100px}
+.hp img{translate:calc(min(1, var(--p)*2.4)*34px - 12px) calc(var(--p)*70px);scale:calc(1 + var(--p)*.08);rotate:y calc(min(1, var(--p)*2.4)*36deg - 14deg);transform-origin:50% 60%;will-change:translate,scale,rotate}
 .ring{scale:calc(1 + var(--p)*.3);opacity:calc(1 - var(--p)*.35)}
 .fl{translate:0 calc(var(--p)*-45px)}.f2,.f3{translate:0 calc(var(--p)*-85px)}
 @media (prefers-reduced-motion:reduce){.hp{--p:0!important}}
