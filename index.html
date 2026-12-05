@@ -127,6 +127,9 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
 .fl.r{background:#3a0a10d9;border-color:#ff4d5a55}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .f1{left:0;top:30%}.f2{right:0;top:16%;animation-delay:-2s}.f3{right:2%;top:62%;animation-delay:-4s}.f4{left:4%;top:66%;animation-delay:-1s}
+.hp{--z:0}
+.hp img{scale:calc(1 + var(--z)*.06);transform-origin:50% 70%;transition:scale .35s ease-out}
+.ring{scale:calc(1 + var(--z)*.08);opacity:calc(.8 + var(--z)*.2);transition:scale .35s ease-out,opacity .35s}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hp{min-height:430px;max-width:460px;width:100%;justify-self:center}.fl{font-size:12px}}
 </style>
 <header class="hero" id="top">
@@ -508,6 +511,15 @@ document.addEventListener('click',e=>{
   try{navigator.clipboard.writeText(v).then(done,()=>toast(label+': '+v))}catch(err){toast(label+': '+v)}
 });
 
+
+/* ---------- hero photo: zoom as the cursor comes close ---------- */
+const hp=document.querySelector('.hp');
+if(hp&&matchMedia('(hover: hover) and (pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let raf=0,mx=-1e4,my=-1e4;
+  const upd=()=>{raf=0;const r=hp.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height*0.45;const d=Math.hypot(mx-cx,my-cy);const R=Math.max(r.width,r.height)*0.9;const z=Math.max(0,1-d/R);hp.style.setProperty('--z',(z*z*(3-2*z)).toFixed(3))};
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  document.addEventListener('mouseleave',()=>{mx=my=-1e4;upd()});
+}
 }
 </script>
 </body>
