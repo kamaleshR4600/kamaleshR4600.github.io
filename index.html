@@ -78,7 +78,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 </div>
 
 <style>
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px max(4vw,16px);background:linear-gradient(#0b0b0ef5,#0b0b0e00)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px max(4vw,16px);background:#0b0b0eeb;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff10}
 .logo{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none}
 .logo b{font-family:"Bebas Neue";font-size:28px;color:var(--red);line-height:1;letter-spacing:.04em}
 .logo span{font-size:11px;font-weight:700;letter-spacing:.3em;color:#ddd}
@@ -127,6 +127,11 @@ nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;pa
 .fl.r{background:#3a0a10d9;border-color:#ff4d5a55}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .f1{left:0;top:30%}.f2{right:0;top:16%;animation-delay:-2s}.f3{right:2%;top:62%;animation-delay:-4s}.f4{left:4%;top:66%;animation-delay:-1s}
+.hp{--p:0}
+.hp img{translate:0 calc(var(--p)*70px);scale:calc(1 + var(--p)*.08);will-change:translate,scale}
+.ring{scale:calc(1 + var(--p)*.3);opacity:calc(1 - var(--p)*.35)}
+.fl{translate:0 calc(var(--p)*-45px)}.f2,.f3{translate:0 calc(var(--p)*-85px)}
+@media (prefers-reduced-motion:reduce){.hp{--p:0!important}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hp{min-height:430px;max-width:460px;width:100%;justify-self:center}.fl{font-size:12px}}
 </style>
 <header class="hero" id="top">
@@ -507,6 +512,15 @@ document.addEventListener('click',e=>{
   const done=()=>toast(label+' copied: '+v);
   try{navigator.clipboard.writeText(v).then(done,()=>toast(label+': '+v))}catch(err){toast(label+': '+v)}
 });
+
+/* ---------- hero photo scroll effect ---------- */
+const hp=document.querySelector('.hp');
+if(hp&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let ticking=false;
+  const upd=()=>{ticking=false;const r=hp.getBoundingClientRect(),top=r.top+scrollY,h=r.height||1,start=Math.max(0,top+h-innerHeight);const p=Math.min(1,Math.max(0,(scrollY-start)/h));hp.style.setProperty('--p',p.toFixed(3))};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd);upd();
+}
 }
 </script>
 </body>
